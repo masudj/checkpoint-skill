@@ -1,122 +1,148 @@
 # checkpoint
 
-A Claude Code skill that saves a **savepoint** of your work — not a release.
+**Una skill para [Claude Code](https://claude.com/claude-code) que guarda el estado de tu trabajo antes de perderlo.**
 
-When a long session ends, or right before you `/compact`, it writes down what a
-fresh session needs to pick the work back up: a state snapshot, a CHANGELOG
-entry when something user-facing actually changed, and a ready-to-paste prompt
-for the next session.
+*[Read this in English](README.en.md)*
 
-It reads git. **It never writes to git** — no commits, no pushes, no tags. What
-it does is surface the uncommitted work with a suggested grouping and commit
-messages, so committing becomes a decision you make on purpose instead of one
-you forget.
+---
 
-## Why
+## Qué hace, concretamente
 
-Two failure modes eat a session's work:
+Cuando termina una tanda de trabajo — o justo antes de hacer `/compact` — escribe cuatro cosas:
 
-**The compact.** The context window fills, you compact, and the expensive part —
-the finding that took two hours to reach, the thing that's blocked on someone
-else, the trap in the build — is gone. The commits survive. The reasoning
-doesn't.
+| Qué | Dónde | Cuándo |
+|---|---|---|
+| **Un snapshot del estado** | `docs/checkpoints/AAAA-MM-DD-slug.md` | Siempre |
+| **Un índice** de todos los checkpoints, el más nuevo arriba | `docs/checkpoints/README.md` | Siempre |
+| **Una entrada de CHANGELOG** fechada | `CHANGELOG.md` → `[Unreleased]` | Solo si cambió algo que un usuario nota |
+| **Un prompt para pegar en la sesión siguiente** | En el chat | Siempre |
 
-**The dirty tree.** Across 78 real checkpoints in 11 repositories, **a third of
-them ran with zero commits** — all the session's work was sitting uncommitted.
-That work is invisible to `git log`, so any tool that summarizes from the log
-alone describes a session in which nothing happened.
+El snapshot contiene qué pasó, qué funciona y qué no, los pendientes ordenados por prioridad, las
+decisiones que se tomaron y por qué, la deuda conocida, y — lo más importante — **una sola línea con
+el próximo paso**.
 
-This skill reads both: the log *and* the working tree.
+No es un release. Es un savepoint, como en un videojuego.
 
-## What it writes
+## Por qué
 
-| File | When |
-|---|---|
-| `docs/checkpoints/YYYY-MM-DD-slug.md` | Always. The state snapshot. |
-| `docs/checkpoints/README.md` | Always. An index, newest first — so the live checkpoint is findable among forty. |
-| `CHANGELOG.md` → `[Unreleased]` / `### YYYY-MM-DD` | Only when something changed for a user of the product. Created if missing — never empty. |
-| A continuation prompt | Always, in the chat. Copy it into the next session. |
+Hay dos formas de perder el trabajo de una sesión, y ninguna se siente como una pérdida en el momento.
 
-Nothing else. No commits, no branches, no network.
+**El compact.** Se llena la ventana de contexto, compactás, y desaparece la parte cara: el hallazgo
+que costó dos horas, lo que estaba trabado esperando a otra persona, la trampa del build que ya
+pisaste una vez. Los commits sobreviven. El razonamiento que los produjo, no.
 
-## Install
+**El árbol sucio.** Sobre 78 checkpoints reales en 11 repositorios, **un tercio se escribió con cero
+commits**: todo el trabajo de esas sesiones estaba sin commitear. Ese trabajo es invisible para
+`git log`, así que cualquier herramienta que resuma a partir del log describe una sesión en la que
+no pasó nada.
 
-Personal, available in every project:
+Esta skill lee las dos cosas: el log **y** el working tree.
+
+## Qué NO hace
+
+**No escribe en git.** Nunca hace `commit`, `add`, `push`, `tag`, `stash`, `branch` ni `reset`.
+
+Lo que sí hace es mostrarte lo que está sin commitear, clasificado y con los commits ya armados:
+agrupados por tema, con el mensaje sugerido y los paths exactos. La decisión de ejecutarlos es tuya
+o del agente que te esté ayudando. Así, hacer un checkpoint se convierte en el momento natural para
+decidir si commitear — sin que nadie toque tu repo por su cuenta.
+
+Clasifica cada archivo sucio en cuatro grupos:
+
+- **Vale commitear** — trabajo terminado que forma una unidad coherente.
+- **No commitear** — secretos (`.env`, `*.pem`, `*.key`), artefactos de build, basura temporal. Si
+  encuentra un secreto trackeado, eso pasa a ser el titular del reporte.
+- **Quedó a medias** — trabajo a mitad de camino o roto. No se propone para commit; se describe en
+  el snapshot para que la próxima sesión sepa qué es y si vale la pena conservarlo.
+- **Necesita una decisión tuya** — trabajo terminado cuya *relevancia* está en duda: el artefacto de
+  un enfoque que después descartaste, un directorio pesado de imágenes, un documento que otro ya
+  reemplazó. No lo commitea, no lo tira, y no decide por vos.
+
+También te avisa si tenés commits sin pushear, sin pushearlos.
+
+## Instalación
+
+Personal, disponible en todos tus proyectos:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
 ```
 
-Or scoped to one project, committed with the repo:
+O atado a un proyecto, versionado con el repo:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill .claude/skills/checkpoint
 ```
 
-Restart Claude Code. Run it with `/checkpoint`, or just say "let's checkpoint
-this" — the skill triggers on its own before a `/compact`.
+Reiniciá Claude Code.
 
-## Requirements
+## Cómo se usa
 
-None. Git is optional: in a non-repo directory it anchors the range to the
-previous checkpoint's date and reads the filesystem instead. A `CHANGELOG.md`
-is optional too — it's only touched if one exists or the work warrants one.
+Escribí `/checkpoint`, o simplemente decilo con tus palabras: *"hagamos un checkpoint"*, *"guardá el
+estado"*, *"ordenemos esto antes de que se pierda"*. La skill también se activa sola cuando estás por
+compactar.
 
-## What it looks like
+## Requisitos
+
+Ninguno.
+
+**Git es opcional**: en un directorio que no es repositorio, ancla el rango a la fecha del checkpoint
+anterior y lee el sistema de archivos. El `CHANGELOG.md` también es opcional — solo lo toca si ya
+existe, y lo crea únicamente cuando hay algo real para escribirle.
+
+## Cómo se ve
 
 ```
-Checkpoint — Real content wired into the course player
+Checkpoint — Contenido real cableado al reproductor del curso
 
-Wired the catalog to real data and closed the ownership gate.
+Se conectó el catálogo a datos reales y se cerró la compuerta de acceso.
 
-Written
-  docs/checkpoints/2026-08-26-real-content.md
-  CHANGELOG.md → [Unreleased], 3 entries
-  docs/checkpoints/README.md → index updated
+Escrito
+  docs/checkpoints/2026-08-26-contenido-real.md
+  CHANGELOG.md → [Unreleased], 3 entradas
+  docs/checkpoints/README.md → índice actualizado
 
-Git — my-app (cwd)
-  main · 2 commits not pushed · 14 files uncommitted
-  Worth committing:
+Git — mi-app (directorio actual)
+  main · 2 commits sin pushear · 14 archivos sin commitear
+  Vale commitear:
     src/catalog/*, tests/catalog.test.ts → "feat: catálogo contra datos reales"
-    docs/img/                            → "docs: capturas del player"
-  Needs your call:
-    docs/old-guide.html (1.0 MB) → documents an approach dropped in July
-  Do not commit: .env.local, dist/
-  In flight: src/experimental/player-v2 — half-migrated, see snapshot
+    docs/img/                            → "docs: capturas del reproductor"
+  Necesita una decisión tuya:
+    docs/guia-vieja.html (1,0 MB) → documenta el enfoque que se descartó en julio
+  No commitear: .env.local, dist/
+  Quedó a medias: src/experimental/player-v2 — migración incompleta, ver snapshot
 
-Next step
-  Close #142 — the gate still lets a refunded purchase through.
+Próximo paso
+  Cerrar #142 — la compuerta todavía deja pasar una compra reembolsada.
 ```
 
-Then the continuation prompt, in a code block, last — right where your cursor
-is when you go to copy it.
+Y después el prompt de continuación, en un bloque de código, **último** — justo donde vas a poner el
+cursor para copiarlo.
 
-## Output language
+## Idioma
 
-The skill file is in English. **The output isn't, necessarily.** It writes the
-snapshot, the CHANGELOG and the prompt in the language you're speaking, falling
-back to the language already in the repo's `CHANGELOG.md` or `README.md`.
+El archivo de la skill (`SKILL.md`) está en inglés, pero **la salida no**. El snapshot, el CHANGELOG
+y el prompt se escriben en el idioma en el que estés hablando. Si no queda claro, usa el idioma que
+ya tenga el `CHANGELOG.md` o el `README.md` del repositorio.
 
-## Design notes
+## Decisiones de diseño
 
-- **A checkpoint is not a release, but everything still gets a date.** Entries
-  land under `[Unreleased]`, each checkpoint in its own `### YYYY-MM-DD`
-  subsection — `[Unreleased]` means *not shipped yet*, never *undated*. When it
-  ships, the block is promoted to a dated release heading with those day
-  subsections intact.
-- **Skipping the CHANGELOG is a valid outcome.** Docs sessions, research,
-  refactors and internal tooling often change nothing observable. Writing an
-  entry anyway is how a changelog becomes noise.
-- **Each snapshot carries a `head:` SHA in its frontmatter.** That's the anchor
-  the *next* checkpoint uses to compute its range — no guessing from file
-  timestamps.
-- **Uncommitted work is the fragile part.** Commits survive on their own.
-  Everything else lives or dies by whether the snapshot mentions it.
-- **The work doesn't always happen where you're standing.** If a session edited
-  a global skill, a dotfile or a sibling repo, the checkpoint reports that
-  location's state too — otherwise it describes a session in which nothing
-  happened while the real work sits uncommitted one directory over.
+- **Un checkpoint no es un release, pero todo lleva fecha igual.** Las entradas van a `[Unreleased]`,
+  cada checkpoint en su propia subsección `### AAAA-MM-DD` — `[Unreleased]` significa *todavía no
+  salió*, nunca *sin fecha*. Cuando algo efectivamente sale a producción, el bloque entero se
+  promueve a un encabezado fechado, con los días adentro.
+- **No escribir en el CHANGELOG es un resultado válido.** Las sesiones de documentación,
+  investigación, refactor o herramientas internas muchas veces no cambian nada observable. Escribir
+  una entrada igual es cómo un changelog se convierte en ruido.
+- **Cada snapshot guarda el SHA de HEAD en su frontmatter.** Es el ancla que usa el checkpoint
+  *siguiente* para calcular su rango, en vez de adivinar por fecha de modificación de archivos.
+- **El trabajo no siempre pasa donde estás parado.** Si la sesión editó una skill global, un dotfile
+  o un repositorio hermano, el checkpoint reporta el estado de ese lugar también. Si no, describiría
+  una sesión en la que no pasó nada mientras el trabajo real quedó sin commitear un directorio más
+  allá.
+- **Lo sin commitear es la parte frágil.** Los commits sobreviven solos. Todo lo demás vive o muere
+  según si el snapshot lo menciona.
 
-## License
+## Licencia
 
 MIT

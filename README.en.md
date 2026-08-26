@@ -4,13 +4,14 @@
 
 *[Leer en español](README.md)*
 
-### Install
+### Install — paste this into Claude Code
 
-```bash
-git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+Install the checkpoint skill: clone https://github.com/masudj/checkpoint-skill
+into ~/.claude/skills/checkpoint
 ```
 
-Restart Claude Code and type **`/checkpoint`**. Nothing else to set up.
+Restart Claude Code and type **`/checkpoint`**. Nothing else to do.
 
 ---
 
@@ -83,15 +84,19 @@ It also tells you about unpushed commits, without pushing them.
 
 ## Install
 
-The command up top installs it **for you**, available in every project.
+Personal, available in every project:
 
-To scope it to a single project and version it with the repo, change the destination:
+```bash
+git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+
+Or scoped to one project, versioned with the repo:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill .claude/skills/checkpoint
 ```
 
-Either way, restart Claude Code afterwards.
+Restart Claude Code.
 
 ## Usage
 

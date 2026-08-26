@@ -4,13 +4,14 @@
 
 *[Read this in English](README.en.md)*
 
-### Instalar
+### Instalar — pegale esto a Claude Code
 
-```bash
-git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+Instalá la skill checkpoint: cloná https://github.com/masudj/checkpoint-skill
+en ~/.claude/skills/checkpoint
 ```
 
-Reiniciá Claude Code y escribí **`/checkpoint`**. Nada más que instalar.
+Reiniciá Claude Code y escribí **`/checkpoint`**. Nada más que hacer.
 
 ---
 
@@ -84,15 +85,19 @@ También te avisa si tenés commits sin pushear, sin pushearlos.
 
 ## Instalación
 
-El comando de arriba la instala **para vos**, disponible en todos tus proyectos.
+Personal, disponible en todos tus proyectos:
 
-Si preferís atarla a un proyecto y versionarla con el repo, cambia el destino:
+```bash
+git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+
+O atada a un proyecto, versionada con el repo:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill .claude/skills/checkpoint
 ```
 
-En los dos casos, reiniciá Claude Code después.
+Reiniciá Claude Code.
 
 ## Cómo se usa
 

@@ -6,8 +6,9 @@
 
 ---
 
-Estás por hacer `/compact`. O son las once de la noche y cerrás la sesión. Escribís `/checkpoint` y,
-en un minuto, queda escrito:
+Estás por hacer `/compact` (comprimir la conversación para poder seguir, cuando se llena la ventana
+de contexto). O son las once de la noche y cerrás la sesión. Escribís `/checkpoint` y, en un minuto,
+queda escrito:
 
 - **Dónde estás parado** — qué funciona, qué todavía no, qué quedó a mitad de camino.
 - **Qué falta**, ordenado por prioridad, con una línea de contexto en cada cosa.
@@ -94,7 +95,7 @@ Reiniciá Claude Code.
 Escribí `/checkpoint`, o simplemente decilo con tus palabras: *"hagamos un checkpoint"*, *"guardá el
 estado"*, *"ordenemos esto antes de que se pierda"*.
 
-Si le contás a Claude que estás por compactar o por cerrar la sesión, en general va a proponer la
+Si le contás al agente que estás por compactar o por cerrar la sesión, en general va a proponer la
 skill por su cuenta. Lo que **no** pasa es que se interponga: si escribís `/compact`, compacta y
 listo — nada la dispara automáticamente. Vale la pena tomar la costumbre de hacer el checkpoint
 primero.

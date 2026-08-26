@@ -6,7 +6,8 @@
 
 ---
 
-You're about to `/compact`. Or it's eleven at night and you're closing the session. You type
+You're about to `/compact` (compress the conversation so it can keep going, once the context window
+fills up). Or it's eleven at night and you're closing the session. You type
 `/checkpoint` and, within a minute, this is written down:
 
 - **Where things stand** — what works, what doesn't yet, what's half-finished.
@@ -93,7 +94,7 @@ Restart Claude Code.
 Type `/checkpoint`, or just say it in your own words: *"let's checkpoint this"*, *"save the state"*,
 *"let's get organized before I lose this"*.
 
-If you tell Claude you're about to compact or wrap up, it will usually offer the skill on its own.
+If you tell the agent you're about to compact or wrap up, it will usually offer the skill on its own.
 What it does **not** do is get in the way: type `/compact` and it compacts — nothing fires
 automatically. Worth building the habit of checkpointing first.
 

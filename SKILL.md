@@ -7,7 +7,8 @@ user-invocable: true
 # Checkpoint
 
 A savepoint, not a release. When a chunk of work ends, write down what a fresh
-session — yours, or another one after `/compact` — needs to pick it up without
+session — yours, or another one after `/compact` (the step that compresses the
+conversation so it can keep going) — needs to pick it up without
 re-reading everything.
 
 The reader you are writing for is someone with **zero** context who has to be
@@ -15,7 +16,8 @@ productive in five minutes.
 
 ## When to run
 
-- Right before the user runs `/compact`
+- Right before the user runs `/compact` (or whatever the harness calls compressing
+  the context)
 - Closing a phase, a milestone, a big feature
 - End of a long session with many commits and decisions
 - Context is saturated and it's time to compress
@@ -366,13 +368,14 @@ doesn't fit on one screen it won't get used. It carries:
    first thing lost to a compact.
 5. **What's blocked on someone else**, marked as such so nobody retries it.
 6. **Repo traps** that bite from a cold start — only if they aren't already in
-   `CLAUDE.md`.
+   `CLAUDE.md` / `AGENTS.md`.
 
 It does **not** carry: a recap of what was done (that's the snapshot), process
 rules written elsewhere, or context the doc already covers.
 
 **If something repeats across checkpoints, it doesn't belong in the prompt** —
-it belongs in the repo's `CLAUDE.md` or in memory. The prompt is for this time.
+it belongs in the repo's `CLAUDE.md` / `AGENTS.md` or in memory. The prompt is for
+this time.
 
 ## Principles
 

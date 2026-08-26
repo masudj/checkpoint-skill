@@ -6,9 +6,22 @@
 
 ---
 
-## Qué hace, concretamente
+Estás por hacer `/compact`. O son las once de la noche y cerrás la sesión. Escribís `/checkpoint` y,
+en un minuto, queda escrito:
 
-Cuando termina una tanda de trabajo — o justo antes de hacer `/compact` — escribe cuatro cosas:
+- **Dónde estás parado** — qué funciona, qué todavía no, qué quedó a mitad de camino.
+- **Qué falta**, ordenado por prioridad, con una línea de contexto en cada cosa.
+- **Qué decidiste y por qué** — lo que no queda registrado en ningún commit.
+- **Qué está sin commitear**, agrupado por tema y con el mensaje de commit ya redactado.
+- **Un prompt listo para pegar** en la sesión siguiente, con lo que costó descubrir marcado para
+  que nadie lo vuelva a investigar.
+
+Mañana, o dentro de tres semanas, o en una sesión que arranca sin nada de contexto: se abre **un solo
+archivo** y en cinco minutos estás produciendo de nuevo.
+
+Sin esto, lo que se pierde no son los commits — es el razonamiento que los produjo.
+
+## Qué escribe y dónde
 
 | Qué | Dónde | Cuándo |
 |---|---|---|
@@ -17,7 +30,7 @@ Cuando termina una tanda de trabajo — o justo antes de hacer `/compact` — es
 | **Una entrada de CHANGELOG** fechada | `CHANGELOG.md` → `[Unreleased]` | Solo si cambió algo que un usuario nota |
 | **Un prompt para pegar en la sesión siguiente** | En el chat | Siempre |
 
-El snapshot contiene qué pasó, qué funciona y qué no, los pendientes ordenados por prioridad, las
+El snapshot es el documento central: contiene qué pasó, qué funciona y qué no, los pendientes ordenados por prioridad, las
 decisiones que se tomaron y por qué, la deuda conocida, y — lo más importante — **una sola línea con
 el próximo paso**.
 
@@ -79,8 +92,12 @@ Reiniciá Claude Code.
 ## Cómo se usa
 
 Escribí `/checkpoint`, o simplemente decilo con tus palabras: *"hagamos un checkpoint"*, *"guardá el
-estado"*, *"ordenemos esto antes de que se pierda"*. La skill también se activa sola cuando estás por
-compactar.
+estado"*, *"ordenemos esto antes de que se pierda"*.
+
+Si le contás a Claude que estás por compactar o por cerrar la sesión, en general va a proponer la
+skill por su cuenta. Lo que **no** pasa es que se interponga: si escribís `/compact`, compacta y
+listo — nada la dispara automáticamente. Vale la pena tomar la costumbre de hacer el checkpoint
+primero.
 
 ## Requisitos
 

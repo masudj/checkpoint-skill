@@ -6,9 +6,22 @@
 
 ---
 
-## What it does, concretely
+You're about to `/compact`. Or it's eleven at night and you're closing the session. You type
+`/checkpoint` and, within a minute, this is written down:
 
-When a batch of work ends — or right before you `/compact` — it writes four things:
+- **Where things stand** — what works, what doesn't yet, what's half-finished.
+- **What's left**, in priority order, one line of context each.
+- **What you decided and why** — the part no commit ever records.
+- **What's uncommitted**, grouped by topic with the commit message already drafted.
+- **A prompt ready to paste** into the next session, with the expensive findings flagged so nobody
+  re-investigates them.
+
+Tomorrow, or three weeks from now, or in a session that starts with no context at all: you open **one
+file** and you're productive again in five minutes.
+
+Without it, what you lose isn't the commits — it's the reasoning that produced them.
+
+## What it writes, and where
 
 | What | Where | When |
 |---|---|---|
@@ -17,7 +30,7 @@ When a batch of work ends — or right before you `/compact` — it writes four 
 | **A dated CHANGELOG entry** | `CHANGELOG.md` → `[Unreleased]` | Only if something changed for a user |
 | **A prompt to paste into the next session** | In the chat | Always |
 
-The snapshot holds what happened, what works and what doesn't, the pending items in priority order,
+The snapshot is the centerpiece: it holds what happened, what works and what doesn't, the pending items in priority order,
 the decisions made and why, the known debt, and — most important — **a single line naming the next
 step**.
 
@@ -78,8 +91,11 @@ Restart Claude Code.
 ## Usage
 
 Type `/checkpoint`, or just say it in your own words: *"let's checkpoint this"*, *"save the state"*,
-*"let's get organized before I lose this"*. The skill also triggers on its own when you're about to
-compact.
+*"let's get organized before I lose this"*.
+
+If you tell Claude you're about to compact or wrap up, it will usually offer the skill on its own.
+What it does **not** do is get in the way: type `/compact` and it compacts — nothing fires
+automatically. Worth building the habit of checkpointing first.
 
 ## Requirements
 

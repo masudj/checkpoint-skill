@@ -4,6 +4,14 @@
 
 *[Read this in English](README.en.md)*
 
+### Instalar
+
+```bash
+git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+
+Reiniciá Claude Code y escribí **`/checkpoint`**. Nada más que instalar.
+
 ---
 
 Estás por hacer `/compact` (comprimir la conversación para poder seguir, cuando se llena la ventana
@@ -76,19 +84,15 @@ También te avisa si tenés commits sin pushear, sin pushearlos.
 
 ## Instalación
 
-Personal, disponible en todos tus proyectos:
+El comando de arriba la instala **para vos**, disponible en todos tus proyectos.
 
-```bash
-git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
-```
-
-O atado a un proyecto, versionado con el repo:
+Si preferís atarla a un proyecto y versionarla con el repo, cambia el destino:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill .claude/skills/checkpoint
 ```
 
-Reiniciá Claude Code.
+En los dos casos, reiniciá Claude Code después.
 
 ## Cómo se usa
 

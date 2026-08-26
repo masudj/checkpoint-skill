@@ -4,6 +4,14 @@
 
 *[Leer en español](README.md)*
 
+### Install
+
+```bash
+git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
+```
+
+Restart Claude Code and type **`/checkpoint`**. Nothing else to set up.
+
 ---
 
 You're about to `/compact` (compress the conversation so it can keep going, once the context window
@@ -75,19 +83,15 @@ It also tells you about unpushed commits, without pushing them.
 
 ## Install
 
-Personal, available in every project:
+The command up top installs it **for you**, available in every project.
 
-```bash
-git clone https://github.com/masudj/checkpoint-skill ~/.claude/skills/checkpoint
-```
-
-Or scoped to one project, versioned with the repo:
+To scope it to a single project and version it with the repo, change the destination:
 
 ```bash
 git clone https://github.com/masudj/checkpoint-skill .claude/skills/checkpoint
 ```
 
-Restart Claude Code.
+Either way, restart Claude Code afterwards.
 
 ## Usage
 
